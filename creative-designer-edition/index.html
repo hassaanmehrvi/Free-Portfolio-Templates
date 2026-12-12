@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hassaan, graphic designer</title>
+  <meta name="description" content="Hassaan is a graphic designer and illustrator crafting brand identities, posters, editorial layouts, and campaign visuals." />
+  <meta property="og:title" content="Hassaan, graphic designer" />
+  <meta property="og:description" content="Campaigns, posters and illustrations that people stop for." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='14' r='9' fill='%2300AEEF'/%3E%3Ccircle cx='20' cy='14' r='9' fill='%23EC008C' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='16' cy='20' r='9' fill='%23FFF200' style='mix-blend-mode:multiply'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Sora:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=24" />
+</head>
+<body>
+  <!-- Registration mark, reused across the page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="reg-mark" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1" />
+      <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1" />
+      <path d="M12 0v24M0 12h24" stroke="currentColor" stroke-width="1" />
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-pill" id="nav-pill">
+      <div class="nav-pill__bar">
+        <a class="nav-pill__brand" href="#top" aria-label="Hassaan, back to top">
+          <svg class="nav-pill__icon" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="12" cy="14" r="9" fill="#00AEEF" />
+            <circle cx="20" cy="14" r="9" fill="#EC008C" style="mix-blend-mode:multiply" />
+            <circle cx="16" cy="20" r="9" fill="#FFF200" style="mix-blend-mode:multiply" />
+          </svg>
+          <span class="nav-pill__name" data-text="name">Hassaan</span>
+        </a>
+        <button class="nav-pill__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation menu">
+          <span class="nav-pill__burger" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+      <div class="nav-pill__drawer" id="nav-drawer" aria-hidden="true">
+        <div class="nav-pill__drawer-inner">
+          <nav class="nav-pill__links" aria-label="Main">
+            <a href="#services" style="--i:0"><span>Services</span><span class="nav-pill__hint">What I offer</span></a>
+            <a href="#work" style="--i:1"><span>Work</span><span class="nav-pill__hint">Selected projects</span></a>
+            <a href="#archive" style="--i:2"><span>Archive</span><span class="nav-pill__hint">Light table</span></a>
+            <a href="#about" style="--i:3"><span>About</span><span class="nav-pill__hint">Background</span></a>
+          </nav>
+          <div class="nav-pill__foot">
+            <a class="btn btn--ink nav-pill__cta" href="#contact">Start a project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-label="Introduction" data-tone="black">
+      <div class="hero__stage">
+        <div class="hero__left">
+          <p class="hero__eyebrow">I am <span data-text="name">Hassaan</span>,</p>
+          <h1 class="hero__title" aria-label="I am Hassaan, Graphic Designer">
+            <span>Graphic</span>
+            <span>Designer</span>
+          </h1>
+        </div>
+
+        <figure class="portrait crop hero__media" id="portrait">
+          <!-- Mockup placeholder: replaced automatically when SITE.portrait is set in js/content.js -->
+          <svg class="portrait__ph" viewBox="0 0 320 400" role="img" aria-label="Creative Designer portrait mockup">
+            <defs>
+              <linearGradient id="mock-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E1815" />
+                <stop offset="55%" stop-color="#141110" />
+                <stop offset="100%" stop-color="#0B0B0A" />
+              </linearGradient>
+              <radialGradient id="mock-glow" cx="50%" cy="40%" r="58%">
+                <stop offset="0%" stop-color="#DD4F00" stop-opacity="0.58" />
+                <stop offset="52%" stop-color="#EC008C" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#00AEEF" stop-opacity="0" />
+              </radialGradient>
+              <pattern id="mock-dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+                <circle cx="4" cy="4" r="1.15" fill="#FFFFFF" fill-opacity="0.06" />
+              </pattern>
+              <clipPath id="mock-frame">
+                <rect width="320" height="400" rx="12" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#mock-frame)">
+              <rect width="320" height="400" fill="url(#mock-bg)" />
+              <rect width="320" height="400" fill="url(#mock-dots)" />
+              <rect width="320" height="400" fill="url(#mock-glow)" />
+              <!-- Subtle CMYK registration accents -->
+              <circle cx="258" cy="64" r="22" fill="#00AEEF" fill-opacity="0.28" />
+              <circle cx="272" cy="76" r="22" fill="#EC008C" fill-opacity="0.28" />
+              <circle cx="256" cy="84" r="22" fill="#FFF200" fill-opacity="0.24" />
+              <!-- Editorial silhouette mockup -->
+              <g fill="#080807">
+                <circle cx="160" cy="146" r="48" />
+                <path d="M58 400 C64 294 106 238 160 238 C214 238 256 294 262 400 Z" />
+              </g>
+              <!-- Rim light contour -->
+              <path d="M120 120 A48 48 0 0 1 198 118" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-opacity="0.85" stroke-linecap="round" />
+              <path d="M72 396 C78 302 114 248 160 246" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.22" stroke-linecap="round" />
+              <!-- Mockup badge -->
+              <g transform="translate(18 20)">
+                <rect width="114" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.1" />
+                <circle cx="13" cy="12" r="3.5" fill="#FF6B2B" />
+                <text x="23" y="15.5" font-family="Sora, sans-serif" font-size="10" font-weight="500" fill="#F4F4F2">Portrait mockup</text>
+              </g>
+            </g>
+          </svg>
+          <figcaption data-text="fullName">Hassaan</figcaption>
+        </figure>
+
+        <div class="hero__right">
+          <p class="hero__lead"><span class="hero__lead-line">Campaigns &amp; visuals</span><span class="hero__lead-line">that people stop for.</span></p>
+          <p class="hero__intro" data-text="intro"></p>
+          <p class="hero__avail"><span class="dot" aria-hidden="true"></span><span data-text="availability"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST / COMPANIES CAROUSEL -->
+    <section class="clients-strip" id="clients-strip" aria-label="Companies and teams" data-tone="black">
+      <div class="clients-strip__inner">
+        <div class="clients-strip__trust">
+          <div class="clients-strip__avatars" aria-hidden="true">
+            <span>BW</span><span>KT</span><span>IF</span><span>MS</span>
+          </div>
+          <div>
+            <p class="clients-strip__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="clients-strip__meta">8+ Teams · 3 Countries</p>
+          </div>
+        </div>
+        <div class="clients-strip__viewport">
+          <ul class="clients-strip__track" id="clients"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="statement" id="statement" aria-label="About my work" data-tone="black">
+      <p class="statement__text scroll-head" id="ink" data-text="statement"></p>
+      <a class="btn btn--line" href="#about">More about me</a>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services" data-tone="black">
+      <div class="services__bg" id="services-bg" aria-hidden="true"></div>
+      <div class="swatch-rail" id="swatch-rail">
+        <div class="swatch-rail__pin">
+          <div class="section-head scroll-head">
+            <h2 class="h2">What I can<br /><span class="accent-hand">help with<svg class="hand-line" viewBox="0 0 220 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C46 7, 94 23, 140 11 C172 3, 196 12, 214 6" /><path class="hand-line__sub" d="M28 24 C84 16, 146 15, 198 18" /></svg></span></h2>
+            <p class="section-head__note">Each discipline covers strategy through final delivery, built to connect and convert.</p>
+          </div>
+          <ul class="swatches" id="swatches"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="work" id="work" data-tone="black">
+      <div class="section-head scroll-head">
+        <h2 class="h2">Selected <span class="accent-hand">work<svg class="hand-line" viewBox="0 0 220 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C46 7, 94 23, 140 11 C172 3, 196 12, 214 6" /><path class="hand-line__sub" d="M28 24 C84 16, 146 15, 198 18" /></svg></span></h2>
+        <p class="section-head__note">The thinking behind the pictures: what each client needed, and what we made.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      <ul class="projects" id="projects"></ul>
+      <div class="work__more" id="work-more">
+        <button class="work__more-btn" type="button" id="view-all-projects" aria-expanded="false">
+          <span id="view-all-label">View all my projects</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ARCHIVE / LIGHT TABLE -->
+    <section class="archive" id="archive" data-tone="white">
+      <div class="section-head scroll-head">
+        <h2 class="h2">Visual <span class="accent-hand">archive<svg class="hand-line" viewBox="0 0 220 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C46 7, 94 23, 140 11 C172 3, 196 12, 214 6" /><path class="hand-line__sub" d="M28 24 C84 16, 146 15, 198 18" /></svg></span></h2>
+        <p class="section-head__note"><span class="only-fine">Drag anything around the table. </span>Click a piece to look closer.</p>
+      </div>
+      <div class="table" id="table">
+        <svg class="table__reg table__reg--tl" aria-hidden="true"><use href="#reg-mark" /></svg>
+        <svg class="table__reg table__reg--br" aria-hidden="true"><use href="#reg-mark" /></svg>
+      </div>
+      <div class="archive__actions">
+        <button class="archive__reset" type="button" id="tidy">Reset table layout ↺</button>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" data-tone="black">
+      <div class="about__head scroll-head">
+        <h2 class="h2 about__headline">Designing visuals<br /><span class="accent-hand">that make sense.<svg class="hand-line" viewBox="0 0 220 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C46 7, 94 23, 140 11 C172 3, 196 12, 214 6" /><path class="hand-line__sub" d="M28 24 C84 16, 146 15, 198 18" /></svg></span></h2>
+      </div>
+      <div class="about__grid">
+        <aside class="about__side">
+          <div class="about__card" id="about-card">
+            <svg class="about__ph" viewBox="0 0 320 340" role="img" aria-label="Portrait mockup of Hassaan">
+              <defs>
+                <linearGradient id="about-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3E1605" />
+                  <stop offset="55%" stop-color="#1E0B04" />
+                  <stop offset="100%" stop-color="#0B0807" />
+                </linearGradient>
+                <radialGradient id="about-glow" cx="50%" cy="38%" r="55%">
+                  <stop offset="0%" stop-color="#FF5500" stop-opacity="0.54" />
+                  <stop offset="55%" stop-color="#DD4F00" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="320" height="340" fill="url(#about-bg)" />
+              <rect width="320" height="340" fill="url(#about-glow)" />
+              <g fill="#0A0A0A">
+                <circle cx="160" cy="128" r="46" />
+                <path d="M62 340 C68 242 108 196 160 196 C212 196 252 242 258 340 Z" />
+              </g>
+              <path d="M122 104 A46 46 0 0 1 196 102" fill="none" stroke="#FF5500" stroke-width="2.2" stroke-opacity="0.82" stroke-linecap="round" />
+            </svg>
+            <div class="about__socials" id="about-socials" aria-label="Social media links" hidden></div>
+          </div>
+          <div class="about__identity">
+            <h3 class="about__name" data-text="fullName">Hassaan</h3>
+            <p class="about__role" data-text="aboutRole">Graphic Designer | Brand &amp; Campaign Strategist | Illustrator</p>
+          </div>
+        </aside>
+
+        <div class="about__main">
+          <p class="about__text" data-text="about"></p>
+          <dl class="facts" id="facts"></dl>
+
+          <svg class="about__sig" viewBox="0 0 210 72" aria-label="Hassaan signature" role="img">
+            <path d="M18 54 C30 22, 54 10, 56 26 C58 40, 26 52, 46 54 C62 56, 72 34, 80 42 C86 48, 82 54, 92 42 C98 34, 102 48, 110 42 C116 36, 120 48, 128 42 C136 35, 140 54, 152 38 C160 28, 166 48, 178 38 C186 32, 192 40, 198 34 M24 62 C78 52, 144 48, 192 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+
+          <div class="about__history">
+            <h3 class="about__subhead">My work history</h3>
+            <ol class="history" id="timeline"></ol>
+            <div class="history__toggle-wrap">
+              <button class="history__toggle" type="button" id="history-toggle" aria-expanded="false" aria-controls="timeline">
+                <span id="history-toggle-label">Show all</span>
+                <span class="history__dot" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials" data-tone="black">
+      <div class="testimonials__head scroll-head">
+        <h2 class="h2 testimonials__title">Hear from what <span class="accent-hand">clients<svg class="hand-line" viewBox="0 0 220 28" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C46 7, 94 23, 140 11 C172 3, 196 12, 214 6" /><path class="hand-line__sub" d="M28 24 C84 16, 146 15, 198 18" /></svg></span><br /><span class="accent">have to say.</span></h2>
+        <div class="testimonials__badge">
+          <span class="testimonials__stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <span class="testimonials__count">3 countries · 8+ teams</span>
+        </div>
+      </div>
+      <div class="testimonials__viewport" aria-label="Client testimonials">
+        <ul class="testimonials__track" id="testimonials-track"></ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" data-tone="black">
+      <h2 class="contact__title">Let's <span class="flip-box" id="contact-flip" aria-live="polite"><span class="flip-box__face flip-box__face--cur" id="contact-word">design</span><span class="flip-box__face flip-box__face--next" id="contact-word-next" aria-hidden="true">create</span></span><br />incredible work together.</h2>
+      <p class="contact__lede">Tell me about your brand, your deadline and what you need. I reply within a day.</p>
+      <a class="contact__email" id="email" href="#"></a>
+      <div class="contact__actions">
+        <a class="btn btn--ink" id="whatsapp" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <span id="socials" class="contact__socials"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__name" id="footer-roller" aria-hidden="true">
+      <span class="footer__measure">Hassaan</span>
+    </div>
+    <div class="footer__row">
+      <p>© <span id="year"></span> <span data-text="name"></span>. All rights reserved.</p>
+      <p class="footer__credit">Designed by <span id="credit">Oraweb Studio</span></p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox for archive pieces -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title" data-lenis-prevent>
+    <button class="dialog__close" type="button" data-close aria-label="Close">Close</button>
+    <div class="lightbox__media" id="lb-media"></div>
+    <div class="lightbox__meta">
+      <h3 class="h3" id="lb-title"></h3>
+      <p id="lb-sub"></p>
+    </div>
+  </dialog>
+
+  <!-- Case study sheet -->
+  <dialog class="case" id="case" aria-labelledby="case-title" data-lenis-prevent>
+    <button class="dialog__close" type="button" data-close aria-label="Close case study">✕ Close</button>
+    <article class="case__inner" id="case-body"></article>
+  </dialog>
+
+  <!-- Blurred bottom viewport edge -->
+  <div class="bottom-blur" aria-hidden="true"></div>
+
+  <!-- Floating bottom quick-contact pill -->
+  <div class="speak-wrap" id="speak-wrap">
+    <div class="speak-pill" role="region" aria-label="Quick contact">
+      <div class="speak-pill__copy">
+        <span class="speak-pill__title">Speak to me</span>
+        <span class="speak-pill__sub">Email or book a call</span>
+      </div>
+      <div class="speak-pill__actions">
+        <a class="speak-btn speak-btn--primary" data-email href="#" aria-label="Email Hassaan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span class="speak-btn__label">Contact</span>
+        </a>
+        <a class="speak-btn speak-btn--ghost" data-whatsapp href="#" target="_blank" rel="noopener" aria-label="Book a call on WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span class="speak-btn__label">Book a call</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cursor-following View Project pill -->
+  <div class="project-cursor" id="project-cursor" aria-hidden="true">View Project</div>
+
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="js/content.js?v=24"></script>
+  <script src="js/main.js?v=24"></script>
+</body>
+</html>

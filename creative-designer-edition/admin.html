@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Hassaan Portfolio — Studio Admin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='14' r='9' fill='%2300AEEF'/%3E%3Ccircle cx='20' cy='14' r='9' fill='%23EC008C' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='16' cy='20' r='9' fill='%23FFF200' style='mix-blend-mode:multiply'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #111110;
+      --surface-2: #1A1A18;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --ink: #F4F4F2;
+      --ink-2: #CFCFCA;
+      --mute: #8E8E88;
+      --accent: #FF5500;
+      --danger: #FF3B30;
+      --ok: #00C853;
+      --font: "Sora", system-ui, -apple-system, sans-serif;
+      --display: "Archivo", "Sora", sans-serif;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 14.5px/1.55 var(--font);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+
+    /* Top glass bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px clamp(16px, 4vw, 48px);
+      background: rgba(12, 12, 11, 0.78);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .topbar__icon { width: 22px; height: 22px; isolation: isolate; }
+    .topbar__title { font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: -.02em; }
+    .topbar__badge {
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 85, 0, .14); color: var(--accent); border: 1px solid rgba(255, 85, 0, .35);
+    }
+    .topbar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      transition: transform .18s var(--ease), background .2s, border-color .2s, opacity .2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn--ghost { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--ink); }
+    .btn--ghost:hover { background: rgba(255,255,255,.12); border-color: var(--border-strong); }
+    .btn--accent { background: var(--accent); color: #fff; }
+    .btn--accent:hover { filter: brightness(1.08); }
+    .btn--danger { background: rgba(255, 59, 48, .12); border: 1px solid rgba(255, 59, 48, .35); color: #FF7B73; }
+    .btn--danger:hover { background: rgba(255, 59, 48, .22); }
+    .btn--sm { padding: 6px 12px; font-size: 12px; }
+
+    /* Shell */
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 0; }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .tab {
+      padding: 9px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 500; color: var(--mute);
+      border: 1px solid transparent;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .tab:hover { color: var(--ink); background: rgba(255,255,255,.05); }
+    .tab[aria-selected="true"] {
+      background: var(--surface-2); color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .panel[hidden] { display: none; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card__head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card__title { font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+    .card__sub { font-size: 12.5px; color: var(--mute); margin-top: 2px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .field small { font-size: 11.5px; color: var(--mute); }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--accent);
+      background: #20201D;
+    }
+    .textarea { min-height: 54px; overflow: hidden; resize: none; field-sizing: content; line-height: 1.55; }
+
+    /* Image uploader */
+    .media-box {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+      padding: 14px; border-radius: 12px;
+      background: var(--surface-2); border: 1px dashed var(--border-strong);
+    }
+    .media-preview {
+      width: 86px; height: 98px; border-radius: 10px;
+      background: #0B0B0A; border: 1px solid var(--border);
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+      font-size: 11px; color: var(--mute); text-align: center; padding: 4px;
+    }
+    .media-preview--wide { width: 132px; height: 84px; }
+    .media-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .media-controls { flex: 1; min-width: 210px; display: flex; flex-direction: column; gap: 8px; }
+    .media-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .item-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .item-card__top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .item-card.is-collapsed .item-card__top { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .item-card.is-collapsed .item-card__body { display: none; }
+    .item-card__head-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .item-card__label { font-weight: 600; font-size: 14.5px; }
+    .item-card__meta {
+      font-size: 11.5px; color: var(--mute); padding: 2px 9px; border-radius: 999px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+    }
+    .item-card__btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .row-inline { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; margin-bottom: 10px; }
+    @media (max-width: 640px) { .row-inline { grid-template-columns: 1fr; } }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: auto 1fr 1.2fr auto;
+      gap: 10px;
+      align-items: end;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    @media (max-width: 760px) { .social-row { grid-template-columns: 1fr; } }
+    .social-icon-ctrl { display: flex; align-items: center; gap: 8px; }
+    .social-icon-box {
+      width: 38px; height: 38px; border-radius: 9px; flex: 0 0 auto;
+      background: #0B0B0A; border: 1px dashed var(--border-strong);
+      display: grid; place-items: center; overflow: hidden;
+      font-size: 10px; color: var(--mute);
+    }
+    .social-icon-box img { width: 20px; height: 20px; object-fit: contain; display: block; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 16px);
+      z-index: 60; padding: 10px 18px; border-radius: 999px;
+      background: rgba(20, 20, 19, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      font-size: 13px; font-weight: 500;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, .75);
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.is-ok { border-color: rgba(0, 200, 83, .45); color: #8BFFB0; }
+    .toast.is-warn { border-color: rgba(255, 85, 0, .55); color: #FFB38A; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
+    .gallery-slot {
+      background: rgba(0,0,0,.28); border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    [hidden] { display: none !important; }
+    .hp-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+    /* Auth Gate */
+    .auth-gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 85, 0, 0.14), transparent 55%), #000000;
+    }
+    .auth-card {
+      width: min(430px, 100%);
+      background: rgba(17, 17, 16, 0.88);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, .75);
+    }
+    .auth-card__brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .auth-card__title { font: 700 22px/1.2 var(--display); letter-spacing: -0.02em; margin-bottom: 6px; }
+    .auth-card__sub { color: var(--mute); font-size: 13px; margin-bottom: 20px; }
+    .auth-error {
+      margin-bottom: 14px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(255, 59, 48, 0.14); border: 1px solid rgba(255, 59, 48, 0.42);
+      color: #FFB4AF; font-size: 13px;
+    }
+    .auth-challenge {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+      padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--border);
+    }
+    .auth-challenge__q { font-weight: 600; font-size: 13.5px; color: var(--ink); }
+    .account-pill {
+      font-size: 12px; color: var(--ink-2); padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.06); border: 1px solid var(--border);
+    }
+    .hash-output {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: rgba(255, 85, 0, 0.08); border: 1px solid rgba(255, 85, 0, 0.35);
+      font-size: 12.5px; word-break: break-all;
+    }
+    .hash-output code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #FFB38A; display: block; margin-top: 6px; user-select: all; }
+  </style>
+</head>
+<body>
+  <section class="auth-gate" id="auth-gate">
+    <form class="auth-card" id="login-form" autocomplete="on" novalidate>
+      <div class="auth-card__brand">
+        <svg class="topbar__icon" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="12" cy="14" r="9" fill="#00AEEF" />
+          <circle cx="20" cy="14" r="9" fill="#EC008C" style="mix-blend-mode:multiply" />
+          <circle cx="16" cy="20" r="9" fill="#FFF200" style="mix-blend-mode:multiply" />
+        </svg>
+        <span class="topbar__title">Hassaan Studio Admin</span>
+        <span class="topbar__badge">Private</span>
+      </div>
+      <h1 class="auth-card__title">Sign in to edit portfolio</h1>
+      <p class="auth-card__sub" id="auth-sub">Protected studio workspace. Unauthorized access is blocked.</p>
+      <div class="auth-error" id="auth-error" hidden></div>
+
+      <div class="hp-trap" aria-hidden="true">
+        <label for="login-website">Website</label>
+        <input id="login-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input class="input" id="login-email" name="email" type="email" autocomplete="username" placeholder="Enter admin email" required />
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••••" required />
+      </div>
+      <div class="field" id="challenge-wrap">
+        <label for="login-challenge">Human Check</label>
+        <div class="auth-challenge">
+          <span class="auth-challenge__q" id="challenge-question">Loading check…</span>
+          <input class="input" id="login-challenge" type="text" inputmode="numeric" autocomplete="off" placeholder="Answer" style="width:96px;text-align:center;" required />
+        </div>
+      </div>
+
+      <button class="btn btn--accent" id="btn-login" type="submit" style="width:100%;justify-content:center;padding:11px 16px;">Sign In</button>
+    </form>
+  </section>
+
+  <div id="admin-shell" hidden>
+  <header class="topbar">
+    <a class="topbar__brand" href="index.html">
+      <svg class="topbar__icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="12" cy="14" r="9" fill="#00AEEF" />
+        <circle cx="20" cy="14" r="9" fill="#EC008C" style="mix-blend-mode:multiply" />
+        <circle cx="16" cy="20" r="9" fill="#FFF200" style="mix-blend-mode:multiply" />
+      </svg>
+      <span class="topbar__title">Hassaan Studio Admin</span>
+      <span class="topbar__badge">No-Code CMS</span>
+    </a>
+    <div class="topbar__actions">
+      <span class="account-pill" id="auth-user-pill" hidden></span>
+      <a class="btn btn--ghost" href="index.html" target="_blank" rel="noopener">Preview Site ↗</a>
+      <button class="btn btn--accent" type="button" id="btn-save">Save Changes</button>
+      <button class="btn btn--ghost" type="button" id="btn-logout">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs" role="tablist" aria-label="Admin sections">
+      <button class="tab" role="tab" aria-selected="true" data-tab="globals">Globals &amp; Socials</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="projects">Portfolio Projects</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="archive">Visual Archive</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="history">Work History &amp; Reviews</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="backup">Account Settings</button>
+    </div>
+
+    <!-- TAB 1: GLOBALS & SOCIALS -->
+    <section class="panel" data-panel="globals">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Contact Globals</h2>
+              <p class="card__sub">Updates Hero, About card, Contact section &amp; floating Speak to me bar.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="g-email">Gmail / Contact Email</label>
+            <input class="input" id="g-email" type="email" placeholder="you@yourdomain.com" />
+          </div>
+          <div class="field">
+            <label for="g-whatsapp">WhatsApp Number or Link</label>
+            <input class="input" id="g-whatsapp" type="text" placeholder="+92 330 5296069 or https://wa.me/..." />
+            <small>Enter a phone number with country code (e.g. +92 330 5296069) or a full wa.me link.</small>
+          </div>
+          <div class="field">
+            <label for="g-availability">Availability Line</label>
+            <input class="input" id="g-availability" type="text" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Profile Portrait</h2>
+              <p class="card__sub">Upload your photo to replace the Hero &amp; About mockups.</p>
+            </div>
+          </div>
+          <div class="media-box">
+            <div class="media-preview" id="portrait-preview">Mockup</div>
+            <div class="media-controls">
+              <div class="media-btns">
+                <label class="btn btn--accent btn--sm">
+                  Upload Photo
+                  <input type="file" id="portrait-file" accept="image/*" hidden />
+                </label>
+                <button class="btn btn--ghost btn--sm" type="button" id="portrait-clear">Use Mockup</button>
+              </div>
+              <input class="input" id="g-portrait" type="text" placeholder="Or paste image path/URL (e.g. images/portrait.webp)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Social Media Links (Globals)</h2>
+            <p class="card__sub">Icons automatically appear on your About portrait card and in the Contact section.</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" id="add-social">+ Add Social Link</button>
+        </div>
+        <div id="socials-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Brand Identity &amp; Bio</h2>
+            <p class="card__sub">Name, titles, and summary copy across the website.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="g-name">Short Display Name (Header, Hero, Footer)</label>
+            <input class="input" id="g-name" type="text" />
+          </div>
+          <div class="field">
+            <label for="g-fullname">Full Name (Title, About, Captions)</label>
+            <input class="input" id="g-fullname" type="text" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="g-role">Page Title Role</label>
+            <input class="input" id="g-role" type="text" />
+          </div>
+          <div class="field">
+            <label for="g-about-role">About Card Subtitle</label>
+            <input class="input" id="g-about-role" type="text" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="g-intro">Hero Short Intro (Right side)</label>
+          <textarea class="textarea" id="g-intro"></textarea>
+        </div>
+        <div class="field">
+          <label for="g-statement">Philosophy Statement</label>
+          <textarea class="textarea" id="g-statement"></textarea>
+        </div>
+        <div class="field">
+          <label for="g-about">About Summary</label>
+          <textarea class="textarea" id="g-about"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PORTFOLIO PROJECTS -->
+    <section class="panel" data-panel="projects" hidden>
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Selected Work Projects</h2>
+            <p class="card__sub">The first 4 projects show by default; remaining projects appear under "View all my projects".</p>
+          </div>
+          <button class="btn btn--accent btn--sm" type="button" id="add-project">+ Add Project</button>
+        </div>
+        <div id="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VISUAL ARCHIVE -->
+    <section class="panel" data-panel="archive" hidden>
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Visual Archive (Light Table)</h2>
+            <p class="card__sub">Upload posters, book spreads, or campaign graphics for the light-table gallery.</p>
+          </div>
+          <button class="btn btn--accent btn--sm" type="button" id="add-archive">+ Add Archive Piece</button>
+        </div>
+        <div id="archive-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WORK HISTORY & REVIEWS -->
+    <section class="panel" data-panel="history" hidden>
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Work History</h2>
+            <p class="card__sub">Most recent role shows by default; visitors can click "Show all" to expand.</p>
+          </div>
+          <button class="btn btn--accent btn--sm" type="button" id="add-exp">+ Add Role</button>
+        </div>
+        <div id="exp-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Key Facts (About Section)</h2>
+            <p class="card__sub">Highlight metrics shown beneath your About bio.</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" id="add-fact">+ Add Stat</button>
+        </div>
+        <div id="facts-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Client Testimonials</h2>
+            <p class="card__sub">Scrolling review cards shown before Contact.</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" id="add-testimonial">+ Add Review</button>
+        </div>
+        <div id="testimonials-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ACCOUNT SETTINGS -->
+    <section class="panel" data-panel="backup" hidden>
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Account Settings — Change Password</h2>
+            <p class="card__sub">Update your studio login password. Minimum 10 characters with letters and a number/symbol.</p>
+          </div>
+        </div>
+        <form id="reset-password-form" autocomplete="off">
+          <div class="field">
+            <label for="rp-current">Current Password</label>
+            <input class="input" id="rp-current" type="password" autocomplete="current-password" required />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="rp-new">New Password</label>
+              <input class="input" id="rp-new" type="password" autocomplete="new-password" minlength="10" required />
+            </div>
+            <div class="field">
+              <label for="rp-confirm">Confirm New Password</label>
+              <input class="input" id="rp-confirm" type="password" autocomplete="new-password" minlength="10" required />
+            </div>
+          </div>
+          <button class="btn btn--accent" type="submit" id="btn-rp-submit">Update Password</button>
+          <div class="hash-output" id="rp-result" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/content.js?v=24"></script>
+  <script src="js/admin.js?v=4"></script>
+</body>
+</html>
