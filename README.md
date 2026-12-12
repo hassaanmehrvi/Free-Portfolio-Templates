@@ -1,27 +1,29 @@
-# Free Portfolio Templates Kit (by Hassaan Shahid)
+# Free Portfolio Templates Kit (Zero-Code Launch)
 
-Welcome! This repository includes **both free portfolio editions** with clean extensionless URLs (`vercel.json`), built-in **Studio Admin CMS** (`/admin`), and sanitized starter sample data ready for your own brand and work.
-
-📄 **Full 5-Page Visual Setup Guide:** Open [`Portfolio-Setup-Guide.pdf`](./Portfolio-Setup-Guide.pdf)
+Welcome! Even if you have **never touched code or GitHub before**, you can launch your own copy of either portfolio in **under 5 minutes** using the **1-Click Deploy** buttons below.
 
 ---
 
-## Choose Your Folder
+## Option 1 (Easiest, Zero Coding): 1-Click Deploy on Vercel
 
-| Edition | Folder | Best For |
+Clicking a button below will automatically **copy only that portfolio into your own GitHub account** and launch it live on Vercel. No ZIP downloads, no folder copying, no coding:
+
+| Portfolio Edition | Best For | 1-Click Setup |
 | :--- | :--- | :--- |
-| **Web Designer Edition** | [`web-designer-edition/`](./web-designer-edition) | Web designers, UI studios, SaaS & booking site builders (White + Cobalt Blue & Dark + Blue themes, parallax hero, case study modal) |
-| **Creative / Graphic Designer Edition** | [`creative-designer-edition/`](./creative-designer-edition) | Graphic designers, brand studios, illustrators (Editorial Black + Orange layout, draggable Visual Archive table, custom cursor showcase) |
+| **Web Designer Edition** | Web designers, UI studios, developers (`White + Blue` & `Dark + Blue` themes) | [![Deploy Web Edition with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhassaanmehrvi%2FFree-Portfolio-Templates%2Ftree%2Fmain%2Fweb-designer-edition&env=ADMIN_EMAIL,ADMIN_PASSWORD,SESSION_SECRET,GITHUB_TOKEN,GITHUB_REPO&envDescription=Set%20your%20private%20Studio%20Admin%20login%20and%20GitHub%20token%20so%20you%20can%20edit%20everything%20at%20%2Fadmin&project-name=my-web-portfolio&repository-name=my-web-portfolio) |
+| **Creative / Graphic Designer Edition** | Graphic designers, brand studios, illustrators (`Black + Orange` + Visual Archive) | [![Deploy Creative Edition with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhassaanmehrvi%2FFree-Portfolio-Templates%2Ftree%2Fmain%2Fcreative-designer-edition&env=ADMIN_EMAIL,ADMIN_PASSWORD,SESSION_SECRET,GITHUB_TOKEN,GITHUB_REPO&envDescription=Set%20your%20private%20Studio%20Admin%20login%20and%20GitHub%20token%20so%20you%20can%20edit%20everything%20at%20%2Fadmin&project-name=my-creative-portfolio&repository-name=my-creative-portfolio) |
 
 ---
 
-## Quick Launch (Free on GitHub + Vercel)
+## Option 2: Download ZIP or Fork Manually
 
-1. Pick **one** edition folder (`web-designer-edition` or `creative-designer-edition`).
-2. Copy the contents of that folder into a new GitHub repository under your own account (so `index.html` and `vercel.json` sit at your repo root — or in Vercel, simply set **Root Directory** to `web-designer-edition` or `creative-designer-edition` when importing!).
-3. Import into **Vercel** -> **Deploy** (Framework Preset: `Other`).
-4. Add your **Studio Admin** environment variables in Vercel (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO`) and **Redeploy** once.
-5. Open `https://yourdomain.com/admin` to replace the sample portrait, projects, bio, and links visually without touching code!
+If you want to keep a copy on your computer or set it up manually:
+
+1. Stay on this main page (`Free-Portfolio-Templates`) — **do not click inside a subfolder yet** (GitHub hides the Download button inside subfolders).
+2. Click the green **`<> Code`** button at the top-right -> click **`Download ZIP`** -> unzip on your computer -> use ONLY the `web-designer-edition` **or** `creative-designer-edition` folder.
+3. **Or** click **`Fork`** at the top-right to copy this repo to your GitHub, then in **Vercel -> New Project -> Import**, click **`Edit`** next to **Root Directory** and choose `web-designer-edition` or `creative-designer-edition`.
+
+📄 **Visual Guide with Screenshots:** Open [`Portfolio-Setup-Guide.pdf`](./Portfolio-Setup-Guide.pdf)
 
 ---
 
