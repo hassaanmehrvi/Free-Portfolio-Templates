@@ -343,7 +343,7 @@ html.is-dark .hero__bg-word {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 27vw) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 27vw) minmax(0, 1fr);
   align-items: center;
   gap: clamp(24px, 3.5vw, 56px);
   padding: clamp(24px, 4vh, 52px) 0 clamp(32px, 5vh, 60px);
